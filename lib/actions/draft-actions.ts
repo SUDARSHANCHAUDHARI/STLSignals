@@ -156,7 +156,7 @@ export async function saveDraftToFile(draftId: string) {
     `slug: ${draft.slug}`,
     `date: ${date}`,
     `excerpt: "${draft.excerpt.replace(/"/g, '\\"')}"`,
-    `tags: [${tags.map((t) => `"${t}"`).join(", ")}]`,
+    `tags: [${tags.map((t) => `"${t.replace(/"/g, '\\"')}"`).join(", ")}]`,
     `status: ${draft.status}`,
     `seoTitle: "${draft.seoTitle.replace(/"/g, '\\"')}"`,
     `seoDescription: "${draft.seoDescription.replace(/"/g, '\\"')}"`,
