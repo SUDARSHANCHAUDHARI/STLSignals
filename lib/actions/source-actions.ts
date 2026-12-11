@@ -12,7 +12,9 @@ const SourceInputSchema = z.object({
     .string()
     .min(1)
     .max(50)
-    .transform((v) => v.replace(/^r\//, "")),
+    .transform((v) => v.replace(/^r\//, ""))
+    // Interpolated into the Reddit API URL path, so only allow Reddit's subreddit charset.
+    .pipe(z.string().regex(/^[A-Za-z0-9_]{2,21}$/)),
   keywords: z
     .string()
     .transform((v) =>

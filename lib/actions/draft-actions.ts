@@ -138,6 +138,11 @@ export async function updateDraft(draftId: string, formData: FormData) {
 
 // ── Save to disk ──────────────────────────────────────────────────────────────
 
+// YAML double-quoted value: escape backslashes first, then quotes
+function yamlEscape(value: string): string {
+  return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+}
+
 export async function saveDraftToFile(draftId: string) {
   if (useMockMode) return { ok: true, mock: true, path: "posts/mock-draft.md" };
 
@@ -152,14 +157,14 @@ export async function saveDraftToFile(draftId: string) {
 
   const frontmatter = [
     "---",
-    `title: "${draft.title.replace(/"/g, '\\"')}"`,
+    `title: "${yamlEscape(draft.title)}"`,
     `slug: ${draft.slug}`,
     `date: ${date}`,
-    `excerpt: "${draft.excerpt.replace(/"/g, '\\"')}"`,
-    `tags: [${tags.map((t) => `"${t}"`).join(", ")}]`,
+    `excerpt: "${yamlEscape(draft.excerpt)}"`,
+    `tags: [${tags.map((t) => `"${yamlEscape(t)}"`).join(", ")}]`,
     `status: ${draft.status}`,
-    `seoTitle: "${draft.seoTitle.replace(/"/g, '\\"')}"`,
-    `seoDescription: "${draft.seoDescription.replace(/"/g, '\\"')}"`,
+    `seoTitle: "${yamlEscape(draft.seoTitle)}"`,
+    `seoDescription: "${yamlEscape(draft.seoDescription)}"`,
     "---",
     ""
   ].join("\n");
