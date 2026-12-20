@@ -1,5 +1,7 @@
 # STL Signals
 
+**Project page:** https://stlsignals-ai.sudarshantechlabs.com
+
 [![Next.js](https://img.shields.io/badge/Next.js-15-black.svg)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg)](https://www.typescriptlang.org/)
 [![Prisma](https://img.shields.io/badge/Prisma-SQLite-2D3748.svg)](https://www.prisma.io/)
